@@ -1,0 +1,27 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+.venv/
+venv/
+ENV/
+build/
+dist/
+
+# Editors and local agent tooling
+.vscode/
+.idea/
+.agents/
+.claude/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
