@@ -189,6 +189,8 @@ class ApiWorkflowTests(unittest.TestCase):
         available_again = self.client.post("/api/registrations", json={"user_id": "student-2", "event_id": "event-1"})
         self.assertEqual(available_again.status_code, 201)
         self.assertEqual(self.client.get("/api/events").json[0]["registration_count"], 1)
+        missing_cancel = self.client.delete("/api/registrations/event-1/student-1")
+        self.assertEqual(missing_cancel.status_code, 404)
 
     def test_closed_event_rejects_registration(self):
         response = self.client.post("/api/registrations", json={"user_id": "student-1", "event_id": "event-closed"})

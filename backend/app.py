@@ -215,7 +215,7 @@ def delete_registration(event_id, user_id):
         message = str(exc).lower()
         if "cancel_event_registration" in message and ("function" in message or "schema cache" in message):
             return error("Atomic cancellation database function is not installed; apply backend/migrations/001_atomic_registration.sql", 503)
-        if "not registered" in message:
+        if "not registered" in message or "registration not found" in message:
             return error("Registration not found", 404)
         if "event not found" in message:
             return error("Event not found", 404)
