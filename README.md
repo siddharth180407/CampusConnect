@@ -29,7 +29,7 @@ All routes are unauthenticated and CORS allows every origin. User and organizer 
 
 The React UI needs real rows in the existing `users` table. It treats role `student` or `attendee` as the Student view and `organizer` as the Organizer view; the profile switcher reads those rows directly through the Flask API. No sample users or events are created. Event cards use only the fields present in the supplied schema (`title`, `capacity`, `status`, and `organizer_id`).
 
-Apply `backend/migrations/001_atomic_registration.sql` once in the Supabase SQL Editor before enabling registration. It creates a unique `(user_id, event_id)` index and database functions that serialize register/cancel operations with an event-keyed transaction lock, preventing duplicate seats and overbooking under simultaneous requests. It also prevents lowering event capacity below existing registrations. The Supabase anon role still needs the table privileges and RLS policies for the API's intended open access.
+Apply `backend/migrations/001_atomic_registration.sql` in the Supabase SQL Editor. It creates a unique `(user_id, event_id)` index and database functions that serialize register/cancel operations with an event-keyed transaction lock, preventing duplicate seats and overbooking under simultaneous requests. It also prevents lowering event capacity below existing registrations. The cancellation function runs with a fixed search path and only removes the specified user/event pair so the unauthenticated API can cancel despite a missing anon DELETE policy. The other API table reads and writes still need suitable grants and RLS policies.
 
 ## Frontend
 

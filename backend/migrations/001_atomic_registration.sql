@@ -82,7 +82,8 @@ $$;
 create or replace function public.cancel_event_registration(p_user_id uuid, p_event_id uuid)
 returns jsonb
 language plpgsql
-set search_path = public
+security definer
+set search_path = pg_catalog, public, pg_temp
 as $$
 declare
     v_registration public.registrations%rowtype;
