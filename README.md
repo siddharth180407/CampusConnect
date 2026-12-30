@@ -41,7 +41,7 @@ The root `render.yaml` defines the Flask API. Create a Render Blueprint from the
 
 ## Deploy the frontend on Vercel
 
-Import the GitHub repository in Vercel with the repository root as the project root. The root `vercel.json` installs and builds `frontend/`, publishes `frontend/dist`, and rewrites SPA paths to `index.html`. Set `VITE_API_BASE_URL` in Vercel Project Settings → Environment Variables for Production (and Preview if needed) to `https://campusconnect-fw6l.onrender.com`; do not append `/api`. The same value is in `frontend/.env.production.example`. Redeploy after changing the variable because Vite embeds it during the build. Production requests reject missing or non-HTTPS API URLs.
+Import the GitHub repository in Vercel and set the project Root Directory to `frontend`. Use the Vite framework preset, install command `npm ci`, build command `npm run build`, and output directory `dist`. `frontend/vercel.json` rewrites SPA paths to `index.html`. Set `VITE_API_BASE_URL` in Vercel Project Settings → Environment Variables for Production (and Preview if needed) to `https://campusconnect-fw6l.onrender.com`; do not append `/api`. The same value is in `frontend/.env.production.example`. Redeploy after changing the variable because Vite embeds it during the build. Production requests reject missing or non-HTTPS API URLs.
 
 The Supabase project must permit the requested table operations under its database grants and Row Level Security policies. Render deployment itself does not change those policies.
 
