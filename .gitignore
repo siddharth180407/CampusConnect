@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!.env.production.example
 
 # Python
 __pycache__/
@@ -14,6 +15,9 @@ venv/
 ENV/
 build/
 dist/
+node_modules/
+npm-debug.log*
+.vercel/
 
 # Editors and local agent tooling
 .vscode/
@@ -25,3 +29,4 @@ dist/
 .DS_Store
 Thumbs.db
 Desktop.ini
+/Design/
